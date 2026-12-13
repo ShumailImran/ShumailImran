@@ -1,0 +1,43 @@
+name: Refresh GitHub stats
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Generate GitHub stats
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&theme=dark
+          path: cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate most used languages
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&theme=dark&layout=compact&langs_count=6
+          path: cards/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish cards
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./cards
+          publish_branch: stats
