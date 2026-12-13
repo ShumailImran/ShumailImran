@@ -7,8 +7,8 @@
 </p>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ShumailImran/ShumailImran/stats/stats.svg" height="150" alt="Shumail Imran's GitHub stats" />
-  <img src="https://raw.githubusercontent.com/ShumailImran/ShumailImran/stats/top-langs.svg" height="150" alt="Most used languages in public repositories" />
+  <img src="https://raw.githubusercontent.com/ShumailImran/ShumailImran/refs/heads/stats/stats.svg" height="150" alt="Shumail Imran's GitHub stats" />
+  <img src="https://raw.githubusercontent.com/ShumailImran/ShumailImran/refs/heads/stats/top-langs.svg" height="150" alt="Most used languages in public repositories" />
 </div>
 
 <picture>
